@@ -1,0 +1,348 @@
+---
+title: "Gill-Wiehl et al. Cummulative Impact Saving Code -- Table 3"
+author: Annelise Gill-Wiehl
+output: html_notebook
+---
+
+
+```{r}
+set.seed(123)
+library(boot)
+library(dplyr)
+df_saving <- read_excel("df_saving.xlsx") #may need to update this file path
+df_saving_Q0_Q1 <- df_saving[which(df_saving$expenditure_per_capita<4666.7),]
+df_saving_Q1_Q3 <- df_saving[which(df_saving$expenditure_per_capita>=4666.7 & df_saving$expenditure_per_capita<9800),]
+df_saving_Q3_Q4 <- df_saving[which(df_saving$expenditure_per_capita>=9800),]
+
+```
+
+```{r}
+
+#outside of the loop
+df_saving_no_cum_int_tr <-subset(df_saving, select = -c(cum_int_tr))
+
+predict_cum_int_tr_0 <- data.frame(cum_int_tr=rep(0,nrow(df_saving)))
+predict_cum_int_tr_0 <-bind_cols(predict_cum_int_tr_0,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_1 <- data.frame(cum_int_tr=rep(1,nrow(df_saving)))
+predict_cum_int_tr_1 <-bind_cols(predict_cum_int_tr_1,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_2 <- data.frame(cum_int_tr=rep(2,nrow(df_saving)))
+predict_cum_int_tr_2 <-bind_cols(predict_cum_int_tr_2,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_3 <- data.frame(cum_int_tr=rep(3,nrow(df_saving)))
+predict_cum_int_tr_3 <-bind_cols(predict_cum_int_tr_3,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_4 <- data.frame(cum_int_tr=rep(4,nrow(df_saving)))
+predict_cum_int_tr_4 <-bind_cols(predict_cum_int_tr_4,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_5 <- data.frame(cum_int_tr=rep(5,nrow(df_saving)))
+predict_cum_int_tr_5 <-bind_cols(predict_cum_int_tr_5,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_6 <- data.frame(cum_int_tr=rep(6,nrow(df_saving)))
+predict_cum_int_tr_6 <-bind_cols(predict_cum_int_tr_6,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_7 <- data.frame(cum_int_tr=rep(7,nrow(df_saving)))
+predict_cum_int_tr_7 <-bind_cols(predict_cum_int_tr_7,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_8 <- data.frame(cum_int_tr=rep(8,nrow(df_saving)))
+predict_cum_int_tr_8 <-bind_cols(predict_cum_int_tr_8,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_9 <- data.frame(cum_int_tr=rep(9,nrow(df_saving)))
+predict_cum_int_tr_9 <-bind_cols(predict_cum_int_tr_9,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_10 <- data.frame(cum_int_tr=rep(10,nrow(df_saving)))
+predict_cum_int_tr_10 <-bind_cols(predict_cum_int_tr_10,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_11 <- data.frame(cum_int_tr=rep(11,nrow(df_saving)))
+predict_cum_int_tr_11 <-bind_cols(predict_cum_int_tr_11,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_12 <- data.frame(cum_int_tr=rep(12,nrow(df_saving)))
+predict_cum_int_tr_12 <-bind_cols(predict_cum_int_tr_12,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_13 <- data.frame(cum_int_tr=rep(13,nrow(df_saving)))
+predict_cum_int_tr_13 <-bind_cols(predict_cum_int_tr_13,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_14 <- data.frame(cum_int_tr=rep(14,nrow(df_saving)))
+predict_cum_int_tr_14 <-bind_cols(predict_cum_int_tr_14,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_15 <- data.frame(cum_int_tr=rep(15,nrow(df_saving)))
+predict_cum_int_tr_15 <-bind_cols(predict_cum_int_tr_15,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_16 <- data.frame(cum_int_tr=rep(16,nrow(df_saving)))
+predict_cum_int_tr_16 <-bind_cols(predict_cum_int_tr_16,df_saving_no_cum_int_tr)
+
+
+predict_cum_int_tr_17 <- data.frame(cum_int_tr=rep(17,nrow(df_saving)))
+predict_cum_int_tr_17 <-bind_cols(predict_cum_int_tr_17,df_saving_no_cum_int_tr)
+
+predict_cum_int_tr_18 <- data.frame(cum_int_tr=rep(18,nrow(df_saving)))
+predict_cum_int_tr_18 <-bind_cols(predict_cum_int_tr_18,df_saving_no_cum_int_tr)
+
+#in the loop
+
+logistic_saving_at_all<- glm(formula = lead_saving_at_all ~ cum_int_tr, family = "binomial", data = df_saving) 
+
+predict_0<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_0,type="response")
+EY0<-mean(predict_0)
+
+predict_1<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_1,type="response")
+EY1<-mean(predict_1)
+
+predict_2<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_2,type="response")
+EY2<-mean(predict_2)
+
+predict_3<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_3,type="response")
+EY3<-mean(predict_3)
+
+predict_4<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_4,type="response")
+EY4<-mean(predict_4)
+
+predict_5<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_5,type="response")
+EY5<-mean(predict_5)
+
+predict_6<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_6,type="response")
+EY6<-mean(predict_6)
+
+predict_7<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_7,type="response")
+EY7<-mean(predict_7)
+
+predict_8<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_8,type="response")
+EY8<-mean(predict_8)
+
+predict_9<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_9,type="response")
+EY9<-mean(predict_9)
+
+predict_10<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_10,type="response")
+EY10<-mean(predict_10)
+
+predict_11<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_11,type="response")
+EY11<-mean(predict_11)
+
+predict_12<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_12,type="response")
+EY12<-mean(predict_12)
+
+predict_13<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_13,type="response")
+EY13<-mean(predict_13)
+
+predict_14<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_14,type="response")
+EY14<-mean(predict_14)
+
+predict_15<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_15,type="response")
+EY15<-mean(predict_15)
+
+predict_16<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_16,type="response")
+EY16<-mean(predict_16)
+
+predict_17<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_17,type="response")
+EY17<-mean(predict_17)
+
+predict_18<-predict(logistic_saving_at_all, newdata = predict_cum_int_tr_18,type="response")
+EY18<-mean(predict_18)
+
+
+
+df_MSM_saving_at_all <-data.frame(EY=c(EY0,EY1,EY2,EY3,EY4,EY5,EY6,EY7,EY8,EY9,EY10,EY11,EY12,EY13,EY14,EY15,EY16,EY17,EY18),cum_int_tr=0:18)
+
+msm_log_saving_at_all<-lm(EY~cum_int_tr, data=df_MSM_saving_at_all)
+msm_log_saving_at_all$coefficients[2]
+```
+
+
+
+```{r}
+saving_boot_function_unadj <- function(data,indices){
+  d <- data[indices,]
+
+  logistic_saving_at_all_boot_unadj<- glm(formula = lead_saving_at_all ~ cum_int_tr, family = "binomial", data = d) 
+  
+  d_no_cum_int_tr <-subset(d, select = -c(cum_int_tr))
+
+  predict_cum_int_tr_0 <- data.frame(cum_int_tr=rep(0,nrow(d)))
+  predict_cum_int_tr_0 <-bind_cols(predict_cum_int_tr_0,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_1 <- data.frame(cum_int_tr=rep(1,nrow(d)))
+  predict_cum_int_tr_1 <-bind_cols(predict_cum_int_tr_1,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_2 <- data.frame(cum_int_tr=rep(2,nrow(d)))
+  predict_cum_int_tr_2 <-bind_cols(predict_cum_int_tr_2,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_3 <- data.frame(cum_int_tr=rep(3,nrow(d)))
+  predict_cum_int_tr_3 <-bind_cols(predict_cum_int_tr_3,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_4 <- data.frame(cum_int_tr=rep(4,nrow(d)))
+  predict_cum_int_tr_4 <-bind_cols(predict_cum_int_tr_4,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_5 <- data.frame(cum_int_tr=rep(5,nrow(d)))
+  predict_cum_int_tr_5 <-bind_cols(predict_cum_int_tr_5,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_6 <- data.frame(cum_int_tr=rep(6,nrow(d)))
+  predict_cum_int_tr_6 <-bind_cols(predict_cum_int_tr_6,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_7 <- data.frame(cum_int_tr=rep(7,nrow(d)))
+  predict_cum_int_tr_7 <-bind_cols(predict_cum_int_tr_7,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_8 <- data.frame(cum_int_tr=rep(8,nrow(d)))
+  predict_cum_int_tr_8 <-bind_cols(predict_cum_int_tr_8,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_9 <- data.frame(cum_int_tr=rep(9,nrow(d)))
+  predict_cum_int_tr_9 <-bind_cols(predict_cum_int_tr_9,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_10 <- data.frame(cum_int_tr=rep(10,nrow(d)))
+  predict_cum_int_tr_10 <-bind_cols(predict_cum_int_tr_10,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_11 <- data.frame(cum_int_tr=rep(11,nrow(d)))
+  predict_cum_int_tr_11 <-bind_cols(predict_cum_int_tr_11,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_12 <- data.frame(cum_int_tr=rep(12,nrow(d)))
+  predict_cum_int_tr_12 <-bind_cols(predict_cum_int_tr_12,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_13 <- data.frame(cum_int_tr=rep(13,nrow(d)))
+  predict_cum_int_tr_13 <-bind_cols(predict_cum_int_tr_13,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_14 <- data.frame(cum_int_tr=rep(14,nrow(d)))
+  predict_cum_int_tr_14 <-bind_cols(predict_cum_int_tr_14,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_15 <- data.frame(cum_int_tr=rep(15,nrow(d)))
+  predict_cum_int_tr_15 <-bind_cols(predict_cum_int_tr_15,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_16 <- data.frame(cum_int_tr=rep(16,nrow(d)))
+  predict_cum_int_tr_16 <-bind_cols(predict_cum_int_tr_16,d_no_cum_int_tr)
+  
+  
+  predict_cum_int_tr_17 <- data.frame(cum_int_tr=rep(17,nrow(d)))
+  predict_cum_int_tr_17 <-bind_cols(predict_cum_int_tr_17,d_no_cum_int_tr)
+  
+  predict_cum_int_tr_18 <- data.frame(cum_int_tr=rep(18,nrow(d)))
+  predict_cum_int_tr_18 <-bind_cols(predict_cum_int_tr_18,d_no_cum_int_tr)
+  
+  #in the loop
+  
+  
+  
+  predict_0<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_0,type="response")
+  EY0<-mean(predict_0)
+  
+  predict_1<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_1,type="response")
+  EY1<-mean(predict_1)
+  
+  predict_2<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_2,type="response")
+  EY2<-mean(predict_2)
+  
+  predict_3<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_3,type="response")
+  EY3<-mean(predict_3)
+  
+  predict_4<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_4,type="response")
+  EY4<-mean(predict_4)
+  
+  predict_5<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_5,type="response")
+  EY5<-mean(predict_5)
+  
+  predict_6<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_6,type="response")
+  EY6<-mean(predict_6)
+  
+  predict_7<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_7,type="response")
+  EY7<-mean(predict_7)
+  
+  predict_8<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_8,type="response")
+  EY8<-mean(predict_8)
+  
+  predict_9<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_9,type="response")
+  EY9<-mean(predict_9)
+  
+  predict_10<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_10,type="response")
+  EY10<-mean(predict_10)
+  
+  predict_11<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_11,type="response")
+  EY11<-mean(predict_11)
+  
+  predict_12<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_12,type="response")
+  EY12<-mean(predict_12)
+  
+  predict_13<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_13,type="response")
+  EY13<-mean(predict_13)
+  
+  predict_14<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_14,type="response")
+  EY14<-mean(predict_14)
+  
+  predict_15<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_15,type="response")
+  EY15<-mean(predict_15)
+  
+  predict_16<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_16,type="response")
+  EY16<-mean(predict_16)
+  
+  predict_17<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_17,type="response")
+  EY17<-mean(predict_17)
+  
+  predict_18<-predict(logistic_saving_at_all_boot_unadj, newdata = predict_cum_int_tr_18,type="response")
+  EY18<-mean(predict_18)
+  
+  
+  
+  df_MSM_saving_at_all_boot <-data.frame(EY=c(EY0,EY1,EY2,EY3,EY4,EY5,EY6,EY7,EY8,EY9,EY10,EY11,EY12,EY13,EY14,EY15,EY16,EY17,EY18),cum_int_tr=0:18)
+  
+  msm_log_saving_at_all_boot<-lm(EY~cum_int_tr, data=df_MSM_saving_at_all_boot)
+  return(msm_log_saving_at_all_boot$coefficients)
+}
+```
+
+```{r}
+n_runs=3000
+saving_bootstrap_unadj<-boot(data=df_saving,statistic=saving_boot_function_unadj,R=n_runs)
+saving_bootstrap_unadj
+quantile(saving_bootstrap_unadj$t[,1],c(0.025,0.975)) # control mean confidence interval 
+quantile(saving_bootstrap_unadj$t[,2],c(0.025,0.975)) # treatment mean confidence interval 
+(sum(abs(saving_bootstrap_unadj$t[,1])>abs(saving_bootstrap_unadj$t0[1]))+1)/(n_runs+1) #p-value for control
+(sum(abs(saving_bootstrap_unadj$t[,2])>abs(saving_bootstrap_unadj$t0[2]))+1)/(n_runs+1) #p-value for treatment
+```
+
+
+```{r warning=FALSE}
+
+saving_bootstrap_unadj0<-boot(data=df_saving_Q0_Q1,statistic=saving_boot_function_unadj,R=n_runs)
+saving_bootstrap_unadj0
+quantile(saving_bootstrap_unadj0$t[,1],c(0.025,0.975)) # control mean confidence interval 
+quantile(saving_bootstrap_unadj0$t[,2],c(0.025,0.975)) # treatment mean confidence interval 
+(sum(abs(saving_bootstrap_unadj0$t[,1])>abs(saving_bootstrap_unadj0$t0[1]))+1)/(n_runs+1) #p-value for control
+(sum(abs(saving_bootstrap_unadj0$t[,2])>abs(saving_bootstrap_unadj0$t0[2]))+1)/(n_runs+1) #p-value for treatment
+```
+
+
+```{r warning=FALSE}
+saving_bootstrap_unadj1<-boot(data=df_saving_Q1_Q3,statistic=saving_boot_function_unadj,R=n_runs)
+saving_bootstrap_unadj1
+quantile(saving_bootstrap_unadj1$t[,1],c(0.025,0.975)) # control mean confidence interval 
+quantile(saving_bootstrap_unadj1$t[,2],c(0.025,0.975)) # treatment mean confidence interval 
+(sum(abs(saving_bootstrap_unadj1$t[,1])>abs(saving_bootstrap_unadj1$t0[1]))+1)/(n_runs+1) #p-value for control
+(sum(abs(saving_bootstrap_unadj1$t[,2])>abs(saving_bootstrap_unadj1$t0[2]))+1)/(n_runs+1) #p-value for treatment
+```
+
+
+```{r warning=FALSE}
+saving_bootstrap_unadj3<-boot(data=df_saving_Q3_Q4,statistic=saving_boot_function_unadj,R=n_runs)
+saving_bootstrap_unadj3
+quantile(saving_bootstrap_unadj3$t[,1],c(0.025,0.975)) # control mean confidence interval 
+quantile(saving_bootstrap_unadj3$t[,2],c(0.025,0.975)) # treatment mean confidence interval 
+(sum(abs(saving_bootstrap_unadj3$t[,1])>abs(saving_bootstrap_unadj3$t0[1]))+1)/(n_runs+1) #p-value for control
+(sum(abs(saving_bootstrap_unadj3$t[,2])>abs(saving_bootstrap_unadj3$t0[2]))+1)/(n_runs+1) #p-value for treatment
+```
+
+
